@@ -1,0 +1,17 @@
+# Maven 构建产物（本地编译生成，不上传）
+target/
+*.class
+*.jar
+*.war
+
+# IDE 编辑器配置
+.idea/
+*.iml
+.vscode/
+
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 运行日志
+*.log
