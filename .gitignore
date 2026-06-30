@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.log
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+node_modules/
+dist/
+.DS_Store
+application-local.yml

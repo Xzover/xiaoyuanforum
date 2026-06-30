@@ -1,0 +1,39 @@
+{
+  "name": "forum-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "//dependencies": {
+    "vue": "核心框架 — 响应式 UI 构建",
+    "vue-router": "前端路由 — SPA 页面切换和导航",
+    "element-plus": "UI 组件库 — 表格/表单/对话框/菜单等开箱即用组件",
+    "@element-plus/icons-vue": "Element Plus 配套图标库 — 提供项目中使用的各类图标",
+    "axios": "HTTP 客户端 — 发送 AJAX 请求、自动附加 JWT 令牌、统一错误处理",
+    "echarts": "数据可视化图表库 — 管理员统计看板的环形图",
+    "vue-echarts": "ECharts 的 Vue 3 封装 — 在组件中更方便地使用 ECharts",
+    "@wangeditor/editor-for-vue": "wangEditor 富文本编辑器 Vue 3 版 — 帖子编辑器的核心"
+  },
+  "//devDependencies": {
+    "vite": "前端构建工具 — 极速冷启动、HMR 热更新、生产构建打包",
+    "@vitejs/plugin-vue": "Vite 的 Vue 3 插件 — 支持单文件组件编译"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@wangeditor/editor-for-vue": "^5.1.12",
+    "axios": "^1.18.0",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.14.2",
+    "vue": "^3.5.34",
+    "vue-echarts": "^8.0.1",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.6",
+    "vite": "^8.0.12"
+  }
+}

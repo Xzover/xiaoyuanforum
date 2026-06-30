@@ -1,0 +1,52 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CommentMapper">
+
+    <!-- 查询单条评论（含被回复人昵称） -->
+    <select id="selectById" resultType="com.example.entity.Comment">
+        select c.*, p.user_name as reply_to_user_name
+        from comment c
+        left join comment p on c.parent_id = p.id
+        where c.id = #{id}
+    </select>
+
+    <!-- 查询帖子的所有评论（按时间升序，方便前端构建树） -->
+    <select id="selectByPostId" resultType="com.example.entity.Comment">
+        select c.*, p.user_name as reply_to_user_name
+        from comment c
+        left join comment p on c.parent_id = p.id
+        where c.post_id = #{postId}
+        order by c.time asc
+    </select>
+
+    <!-- 管理员：按条件查询评论 -->
+    <select id="selectByCondition" resultType="com.example.entity.Comment">
+        select c.*, p.user_name as reply_to_user_name
+        from comment c
+        left join comment p on c.parent_id = p.id
+        <where>
+            <if test="content != null and content != ''">
+                and c.content like concat('%', #{content}, '%')
+            </if>
+            <if test="postId != null">
+                and c.post_id = #{postId}
+            </if>
+            <if test="userId != null">
+                and c.user_id = #{userId}
+            </if>
+        </where>
+        order by c.time desc
+    </select>
+
+    <!-- 插入评论 -->
+    <insert id="insert" parameterType="com.example.entity.Comment" useGeneratedKeys="true">
+        insert into comment (content, post_id, user_id, user_name, time, parent_id)
+        values (#{content}, #{postId}, #{userId}, #{userName}, #{time}, #{parentId})
+    </insert>
+
+    <!-- 删除评论 -->
+    <delete id="deleteById">
+        delete from comment where id = #{id}
+    </delete>
+</mapper>
